@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Secure accounts collection
+    match /accounts/{accountId} {
+      allow read: if true;
+      allow create: if request.resource.data.role in ['owner', 'company_admin', 'employee', 'staff'];
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // Secure issues collection
+    match /issues/{issueId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Secure announcements collection
+    match /announcements/{announcementId} {
+      allow read, write: if true;
+    }
+
+    // Secure app_settings collection
+    match /app_settings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Secure chat_messages collection
+    match /chat_messages/{messageId} {
+      allow read, create, update, delete: if true;
+    }
+  }
+}

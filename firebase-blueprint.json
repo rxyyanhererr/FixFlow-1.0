@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Represents a user account in FixFlow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "company_admin", "staff", "employee"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "companyName": { "type": "string" },
+        "companyWebsite": { "type": "string" },
+        "companyCode": { "type": "string" },
+        "associatedCompanyCode": { "type": "string" },
+        "floorNumber": { "type": "string" },
+        "roomNumber": { "type": "string" },
+        "designation": { "type": "string" },
+        "salary": { "type": "number" },
+        "dateJoined": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "username", "role", "status"]
+    },
+    "Issue": {
+      "title": "Issue",
+      "description": "Represents a reported ticket or issue.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "companyCode": { "type": "string" },
+        "assetId": { "type": "string" },
+        "assetName": { "type": "string" },
+        "problem": { "type": "string" },
+        "rawComplaint": { "type": "string" },
+        "status": { "type": "string", "enum": ["Reported", "Assigned", "Under Repair", "Resolved"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "reportedByUserId": { "type": "string" },
+        "reportedByUserName": { "type": "string" },
+        "assignedToStaffId": { "type": "string" },
+        "assignedToStaffName": { "type": "string" },
+        "adminMessage": { "type": "string" },
+        "issueStartDate": { "type": "string" },
+        "timeOfDay": { "type": "string", "enum": ["Morning", "Day", "Night", "Late Night"] },
+        "inspectionNotes": { "type": "string" },
+        "partsUsed": { "type": "string" },
+        "repairCost": { "type": "number" },
+        "completionDate": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "companyCode", "assetId", "assetName", "problem", "rawComplaint", "status", "priority", "reportedByUserId", "reportedByUserName", "issueStartDate", "timeOfDay", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Company-wide or system-wide announcements.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "companyCode": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "author": { "type": "string" }
+      },
+      "required": ["id", "companyCode", "title", "content", "date", "author"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Represents a live message sent inside a ticket chat room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "ticketId", "senderId", "senderName", "senderRole", "message", "timestamp"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global customization settings for theme and branding.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "themeColor": { "type": "string", "enum": ["emerald", "teal", "indigo", "violet", "amber", "rose", "blue"] },
+        "logoBase64": { "type": "string" }
+      },
+      "required": ["id", "logoUrl", "themeColor"]
+    }
+  },
+  "firestore": {
+    "/accounts/{accountId}": {
+      "schema": "UserAccount",
+      "description": "User accounts"
+    },
+    "/issues/{issueId}": {
+      "schema": "Issue",
+      "description": "Reported tickets"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "System-wide or company-specific announcements"
+    },
+    "/chat_messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Realtime ticket chatroom messages"
+    },
+    "/app_settings/{settingId}": {
+      "schema": "AppSettings",
+      "description": "Global styling and logo config"
+    }
+  }
+}

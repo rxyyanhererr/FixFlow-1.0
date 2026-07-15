@@ -1,0 +1,8 @@
+{
+  "name": "FixFlow AI",
+  "description": "FixFlow AI Portal featuring robust login, registration, password-protected owner console, and dynamic Admin and Staff accounts approval queues.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
